@@ -51,3 +51,61 @@ enum ProductType {
   HOMENEEDS
   DOMESTICNEEDS
 }
+
+enum EmploymentType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+}
+
+enum JobStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum ApplicationStatus {
+  RECEIVED
+  HR_SCREENING
+  TECH_EVAL
+  INTERVIEW
+  FINAL_REVIEW
+  OFFER_SENT
+  REJECTED
+  CLOSED
+}
+
+model JobPosting {
+  id             String         @id @default(cuid())
+  title          String
+  department     String
+  location       String
+  employmentType EmploymentType
+  experience     String
+  skills         String
+  description    String
+  salary         String?
+  status         JobStatus      @default(ACTIVE)
+  deadline       DateTime
+  postedAt       DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  applications   Application[]
+}
+
+model Application {
+  id                String            @id @default(cuid())
+  jobId             String
+  job               JobPosting        @relation(fields: [jobId], references: [id])
+  fullName          String
+  email             String
+  phone             String
+  location          String
+  yearsOfExperience Int
+  skills            String
+  linkedIn          String?
+  portfolio         String?
+  coverLetter       String?
+  resumePath        String
+  status            ApplicationStatus @default(RECEIVED)
+  appliedAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+}
